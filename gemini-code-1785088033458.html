@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的私人 App</title>
+  
+  <!-- 引入 Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <!-- iOS 專用圖示與標題設定 -->
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+  <h1>這是我的第一個 PWA App</h1>
+
+  <script>
+    // 註冊 Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(() => console.log('Service Worker 註冊成功！'))
+        .catch((err) => console.log('Service Worker 註冊失敗：', err));
+    }
+  </script>
+</body>
+</html>
